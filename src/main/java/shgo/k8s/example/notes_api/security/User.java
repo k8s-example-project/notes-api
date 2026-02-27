@@ -8,7 +8,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * User details for in memory authentication and authorization.
+ * {@link UserDetails} implementation used for in-memory authentication and authorization.
  */
 public class User implements UserDetails {
 
@@ -26,40 +26,66 @@ public class User implements UserDetails {
                 .toList();
     }
 
+    /**
+     * Returns the technical identifier of the user.
+     *
+     * @return user id
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getUsername() {
         return username;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getPassword() {
         return password;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isAccountNonExpired() {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isAccountNonLocked() {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isEnabled() {
         return true;

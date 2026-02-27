@@ -8,9 +8,18 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Configuration class for the OpenAPI (Swagger) documentation of the Notes API.
+ */
 @Configuration
 public class OpenApiConfig {
 
+    /**
+     * Builds the {@link OpenAPI} definition for the Notes API application,
+     * including basic authentication requirements.
+     *
+     * @return configured {@link OpenAPI} instance
+     */
     @Bean
     public OpenAPI openAPI() {
         final String securitySchemeName = "basicAuth";

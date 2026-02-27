@@ -17,6 +17,9 @@ import java.util.UUID;
 @AllArgsConstructor
 @Entity
 @Table(name = "notes")
+/**
+ * JPA entity that represents a single note owned by a user.
+ */
 public class Note {
 
     @Id
@@ -45,6 +48,9 @@ public class Note {
     private Instant updatedAt;
 
     @PrePersist
+    /**
+     * Initializes the note identifier and timestamps before the entity is first persisted.
+     */
     protected void onCreate() {
         if (id == null) {
             id = UUID.randomUUID().toString();
@@ -55,6 +61,9 @@ public class Note {
     }
 
     @PreUpdate
+    /**
+     * Updates the {@code updatedAt} timestamp before the entity is updated.
+     */
     protected void onUpdate() {
         updatedAt = Instant.now();
     }
