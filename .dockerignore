@@ -1,0 +1,30 @@
+# Build output (rebuilt in Docker)
+target/
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# IDE and editors
+.idea
+.vscode
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings
+.springBeans
+.sts4-cache
+.apt_generated
+.factorypath
+
+# Maven wrapper (Maven comes from the builder image)
+.mvn/wrapper/maven-wrapper.jar
+
+# Docs and misc (not needed for build)
+README.md
+LICENSE
+*.md
+
