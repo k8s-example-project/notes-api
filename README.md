@@ -13,6 +13,7 @@ REST API for a notes application. Spring Boot 4, Java 21, PostgreSQL, Flyway, Sp
 
 ```
 notes-api/
+├── .github/workflows/docker-publish.yml # GitHub Actions workflow for building and pushing the Docker image
 ├── src/main/java/shgo/k8s/example/notes_api/
 │   ├── config/          # Security, CORS, OpenAPI
 │   ├── controller/      # REST endpoints (notes CRUD)
