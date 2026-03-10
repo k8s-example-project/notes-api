@@ -3,6 +3,8 @@ package shgo.k8s.example.notes_api.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import lombok.extern.slf4j.Slf4j;
 import shgo.k8s.example.notes_api.entity.Note;
 import shgo.k8s.example.notes_api.exception.NoteNotFoundException;
 import shgo.k8s.example.notes_api.repository.NoteRepository;
@@ -10,6 +12,7 @@ import shgo.k8s.example.notes_api.repository.NoteRepository;
 /**
  * Application service that encapsulates business logic for working with notes.
  */
+@Slf4j
 @Service
 public class NoteService {
 
@@ -27,6 +30,7 @@ public class NoteService {
      * @return page of notes belonging to the owner
      */
     public Page<Note> getNotesByOwnerId(String ownerId, Pageable pageable) {
+        log.info("Getting notes for user with id: {}", ownerId);
         return noteRepository.findByOwnerId(ownerId, pageable);
     }
 
@@ -39,6 +43,7 @@ public class NoteService {
      * @throws NoteNotFoundException if no note is found
      */
     public Note getNote(String id, String ownerId) {
+        log.info("Getting note with id: {} and user id: {}", id, ownerId);
         return noteRepository.findByIdAndOwnerId(id, ownerId)
                 .orElseThrow(() -> new NoteNotFoundException("Note not found with id: " + id));
     }
@@ -50,6 +55,7 @@ public class NoteService {
      * @return created note
      */
     public Note createNote(Note note) {
+        log.info("Creating note for user with id: {}", note.getOwnerId());
         return noteRepository.save(note);
     }
 
@@ -71,6 +77,7 @@ public class NoteService {
         if (newText != null) {
             note.setText(newText);
         }
+        log.info("Updating note with id: {} and user id: {}", id, ownerId);
         return noteRepository.save(note);
     }
 
@@ -81,6 +88,7 @@ public class NoteService {
      * @param ownerId identifier of the owner
      */
     public void deleteNote(String id, String ownerId) {
+        log.info("Deleting note with id: {} and user id: {}", ownerId, id);
         noteRepository.deleteByIdAndOwnerId(id, ownerId);
     }
 }
